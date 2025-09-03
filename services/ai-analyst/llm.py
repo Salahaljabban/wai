@@ -95,7 +95,7 @@ def _build_user_prompt(alert: Dict[str, Any], playbooks: Dict[str, Any]) -> str:
 async def _analyze_with_ollama(alert: Dict[str, Any], playbooks: Dict[str, Any]) -> Dict[str, Any]:
     url = f"{OLLAMA_HOST}/api/chat"
     payload = {
-        "model": "llama3.1:8b-instruct",
+        "model": "llama3.2:1b",
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": _build_user_prompt(alert, playbooks)},

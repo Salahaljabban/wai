@@ -1,0 +1,25 @@
+{
+  "incidents": {
+    "0837b417-3bd4-45ba-b89a-524912e8683e": {
+      "id": "0837b417-3bd4-45ba-b89a-524912e8683e",
+      "alert": {
+        "rule": {
+          "description": "SSH brute force"
+        },
+        "data": {
+          "srcip": "203.0.113.10"
+        }
+      },
+      "summary": "Potential SSH brute-force from 203.0.113.10",
+      "severity": "medium",
+      "proposed_action": {
+        "name": "block_ip",
+        "reason": "Reduce brute-force attempts",
+        "parameters": {
+          "ip": "203.0.113.10"
+        }
+      },
+      "status": "executed"
+    }
+  }
+}

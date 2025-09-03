@@ -20,7 +20,7 @@ import sys
 import urllib.request
 
 
-AI_ANALYST_URL = os.getenv("AI_ANALYST_URL", "http://ai-analyst:8787/alert")
+AI_ANALYST_URL = os.getenv("AI_ANALYST_URL", "http://172.19.0.5:8787/alert")
 
 
 def main():
@@ -34,7 +34,7 @@ def main():
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(AI_ANALYST_URL, data=data, headers={"Content-Type": "application/json"})
     try:
-        urllib.request.urlopen(req, timeout=5)
+        urllib.request.urlopen(req, timeout=15)
         print("[custom-ai-forward] forwarded")
     except Exception as e:
         print(f"[custom-ai-forward] error: {e}")
