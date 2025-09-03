@@ -1,0 +1,10 @@
+name: SSH Brute Force
+match:
+  - ssh
+recommendation:
+  summary: High rate of SSH authentication failures from a single IP.
+  action:
+    name: block_ip
+    reason: Temporarily block source IP to stop brute-force attempts.
+    parameters:
+      ip: ${srcip}
